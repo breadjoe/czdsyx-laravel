@@ -438,7 +438,7 @@ img{max-width:100%;display:block;}
   display:flex;
   align-items:flex-start;
   padding:16px 0;
-  border-bottom:1px solid #f0f0f0;
+  border-bottom:1px solid rgba(148,163,184,.12);
   transition:background var(--transition);
 }
 .news-list .news-item:last-child{border-bottom:none;}
@@ -591,6 +591,10 @@ img{max-width:100%;display:block;}
   font-size:15px;
   color:#cbd5e1;
 }
+.article-content,
+.article-content *:not(a):not(code):not(pre){
+  color:#cbd5e1 !important;
+}
 .article-content img{
   max-width:100%;
   height:auto;
@@ -598,8 +602,8 @@ img{max-width:100%;display:block;}
   border-radius:var(--radius);
   box-shadow:0 2px 12px rgba(0,0,0,.08);
 }
-.article-content h2{font-size:20px;color:#f8fbff;margin:24px 0 12px;border-left:4px solid var(--primary);padding-left:12px;}
-.article-content h3{font-size:17px;color:#e2e8f0;margin:20px 0 10px;}
+.article-content h2{font-size:20px;color:#f8fbff !important;margin:24px 0 12px;border-left:4px solid var(--primary);padding-left:12px;}
+.article-content h3{font-size:17px;color:#e2e8f0 !important;margin:20px 0 10px;}
 .article-meta{
   color:#8fa6bf;
   font-size:13px;
@@ -614,6 +618,21 @@ img{max-width:100%;display:block;}
   align-items:center;
 }
 .article-meta i{color:#67e8f9;margin-right:4px;}
+
+/* ==============================
+   Bootstrap form-control 全局暗色覆盖
+============================== */
+.form-control{
+  color:#dbe7f3;
+  background-color:rgba(15,23,42,.6);
+  border-color:rgba(148,163,184,.18);
+}
+.form-control:focus{
+  color:#e2e8f0;
+  background-color:rgba(15,23,42,.8);
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px rgba(14,165,233,.12);
+}
 
 /* ==============================
    联系表单
@@ -703,9 +722,27 @@ img{max-width:100%;display:block;}
   font-size:15px;
   line-height:1.95;
 }
+/* 强制覆盖富文本内联样式 & Bootstrap 默认深色文字，确保暗色背景可读 */
+.article-body,
+.article-body *:not(a):not(code):not(pre){
+  color:#cbd5e1 !important;
+}
+.article-body p[style],
+.article-body span[style],
+.article-body div[style]{
+  font-size:inherit !important;
+  max-width:100% !important;
+}
+.article-body [style*="background-color"],
+.article-body [style*="background:"]{
+  background-color:transparent !important;
+  background:transparent !important;
+}
+.article-body a{color:#67e8f9 !important;}
+.article-body a:hover{color:#38bdf8 !important;}
 .article-body h3{
   font-size:18px;
-  color:#67e8f9;
+  color:#67e8f9 !important;
   margin:28px 0 14px;
   padding-bottom:8px;
   border-bottom:2px solid rgba(103,232,249,.2);
@@ -731,7 +768,7 @@ img{max-width:100%;display:block;}
 .article-body .attachment__caption{
   text-align:center;
   font-size:12px;
-  color:#475569;
+  color:#8fa6bf !important;
   margin-top:6px;
 }
 .article-body .attachment__size{

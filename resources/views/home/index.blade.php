@@ -59,8 +59,8 @@
   --ta: #0ea5e9;
   --ta2: #22d3ee;
   --ttext: #e2e8f0;
-  --tmuted: #475569;
-  --tdim: #334155;
+  --tmuted: #8fa6bf;
+  --tdim: #64748b;
 }
 
 /* ── Hero ── */
@@ -481,7 +481,7 @@
 }
 .dy-tag--price { background:rgba(254,44,85,.12);color:#fe6b8a; }
 .dy-tag--rank { background:rgba(251,191,36,.12);color:#fbbf24; }
-.dy-tip { font-size:12px;color:#64748b;margin:12px 0 0;opacity:.8; }
+.dy-tip { font-size:12px;color:#8fa6bf;margin:12px 0 0;opacity:.8; }
 .dy-btns { display:flex;gap:12px;flex-wrap:wrap; }
 .dy-btn {
   display:inline-flex;align-items:center;gap:6px;
@@ -577,7 +577,7 @@
   background:linear-gradient(135deg,#0d1117,#111827);
   display:flex;align-items:center;justify-content:center;
 }
-.no-img-tech i { font-size:40px;color:#1e3a5f; }
+.no-img-tech i { font-size:40px;color:#4a6580; }
 .case-card .c-body { padding:16px 18px; flex:1; }
 .case-card .c-body h3 {
   font-size:14px;font-weight:600;color:#cbd5e1;line-height:1.5;
@@ -637,7 +637,7 @@
   background:linear-gradient(135deg,#0d1117,#111827);
   display:flex;align-items:center;justify-content:center;
 }
-.n-nophoto i { font-size:26px;color:#1e3a5f; }
+.n-nophoto i { font-size:26px;color:#4a6580; }
 .news-card-tech .n-info {
   padding:14px 16px;flex:1;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
@@ -679,7 +679,7 @@
   box-shadow:0 0 0 3px rgba(14,165,233,.1);
   color:#fff;outline:none;
 }
-.contact-tech .form-control::placeholder { color:#334155; }
+.contact-tech .form-control::placeholder { color:#7e95ad; }
 .btn-tech-sub {
   width:100%;padding:14px;
   background:linear-gradient(135deg,#0ea5e9,#0369a1);
@@ -985,7 +985,7 @@
 .loc-hours {
   margin-top:24px;padding-top:20px;
   border-top:1px solid rgba(255,255,255,.06);
-  font-size:13px;color:#64748b;
+  font-size:13px;color:#8fa6bf;
 }
 .loc-hours strong { color:#94a3b8; }
 @media(max-width:991px){
