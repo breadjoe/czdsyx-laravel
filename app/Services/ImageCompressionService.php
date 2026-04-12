@@ -40,18 +40,17 @@ class ImageCompressionService
                 return;
             }
 
-            $image = Image::read($realPath);
+            $image = Image::decodePath($realPath);
 
             // 按比例缩放到 maxWidth × maxHeight 以内（只缩小，不放大）
             $image->scaleDown($maxWidth, $maxHeight);
 
-            // 根据原始格式编码并覆盖
-            match ($mime) {
-                'image/png'  => $image->toPng()->save($realPath),
-                'image/webp' => $image->toWebp($quality)->save($realPath),
-                'image/gif'  => null, // GIF 不压缩（可能动图）
-                default      => $image->toJpeg($quality)->save($realPath),
-            };
+            // 根据原始格式编码并覆盖（save 会自动识别扩展名）
+            if ($mime === 'image/gif') {
+                return; // GIF 不压缩（可能动图）
+            }
+
+            $image->save($realPath, quality: $quality);
 
             $newSize = filesize($realPath);
             Log::info("图片压缩完成: {$realPath}，{$fileSize} → {$newSize} bytes");
