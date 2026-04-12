@@ -7,6 +7,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -24,53 +25,31 @@ class AppServiceProvider extends ServiceProvider
         // 使用 Bootstrap 3 分页样式
         Paginator::useBootstrap();
 
-        // ── 全局图片压缩：FileUpload 组件 ──
+        // ── 全局图片压缩：FileUpload 组件（客户端缩放，上传前在浏览器完成） ──
         FileUpload::configureUsing(function (FileUpload $component) {
-            $component->afterStateUpdated(function ($state) {
-                if ($state === null) {
-                    return;
-                }
-
-                // 兼容 multiple() 模式（数组）和单文件
-                $files = is_array($state) ? $state : [$state];
-
-                foreach ($files as $file) {
-                    if (!$file instanceof TemporaryUploadedFile) {
-                        continue;
-                    }
-
-                    $mime = $file->getMimeType();
-                    if ($mime && str_starts_with($mime, 'image/')) {
-                        ImageCompressionService::compressIfNeeded($file->getRealPath());
-                    }
-                }
-            });
+            $component
+                ->imageResizeMode('contain')
+                ->imageResizeTargetWidth(2000)
+                ->imageResizeTargetHeight(2000)
+                ->imageResizeUpscale(false);
         });
 
-        // ── 全局图片压缩：RichEditor 富文本附件 ──
-        RichEditor::configureUsing(function (RichEditor $component) {
-            $component->saveUploadedFileAttachmentsUsing(function (TemporaryUploadedFile $file, $component, $record) {
-                // 先压缩临时文件
+        // ── 全局图片压缩：RichEditor 富文本附件（服务端压缩后存储） ──
+        RichEditor::configureUsing(function (RichEditor $richEditor) {
+            $richEditor->saveUploadedFileAttachmentsUsing(function (TemporaryUploadedFile $file, RichEditor $component) {
+                // 先压缩临时文件（Trix 编辑器无客户端缩放能力）
                 $mime = $file->getMimeType();
                 if ($mime && str_starts_with($mime, 'image/')) {
                     ImageCompressionService::compressIfNeeded($file->getRealPath());
                 }
 
-                // 按 Filament 默认逻辑存储附件
-                $disk = $component->getFileAttachmentsDisk();
-                $directory = $component->getFileAttachmentsDirectory();
-                $visibility = $component->getFileAttachmentsVisibility();
+                // 复刻 Filament 默认的 handleFileAttachmentUpload 逻辑
+                $storeMethod = $component->getFileAttachmentsVisibility() === 'public' ? 'storePublicly' : 'store';
 
-                $storedPath = $file->storeAs(
-                    $directory,
-                    $file->getClientOriginalName(),
-                    [
-                        'disk' => $disk,
-                        'visibility' => $visibility,
-                    ],
+                return $file->{$storeMethod}(
+                    $component->getFileAttachmentsDirectory(),
+                    $component->getFileAttachmentsDiskName(),
                 );
-
-                return \Illuminate\Support\Facades\Storage::disk($disk)->url($storedPath);
             });
         });
 

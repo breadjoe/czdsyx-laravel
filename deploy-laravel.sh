@@ -101,6 +101,20 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
+# 修复权限（composer 以 root 运行后缓存文件 owner 会变成 root）
+echo "--- 修复文件权限 ---"
+chown -R www-data:www-data storage bootstrap/cache
+
+# 重启 PHP-FPM 并清除 OPcache
+echo "--- 重启 PHP-FPM ---"
+systemctl restart php8.3-fpm
+
+# 通过 HTTP 请求重置 OPcache（FPM 的 OPcache 必须从 Web 端清除）
+echo "--- 清除 OPcache ---"
+echo '<?php opcache_reset(); echo "opcache_reset_done";' > /var/www/czdsyx.com/public/opcache_reset.php
+curl -sk "https://www.czdsyx.com/opcache_reset.php" && echo ""
+rm -f /var/www/czdsyx.com/public/opcache_reset.php
+
 echo ""
 echo "✅ 服务器部署命令执行完毕"
 REMOTE_SCRIPT
